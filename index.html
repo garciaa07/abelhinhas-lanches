@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xis e lanches no Centenário, Sapiranga | Abelhinhas Lanches</title>
+<meta name="description" content="Xis, hambúrguer, cachorro-quente e porções na Rua Duque de Caxias, 672, em Sapiranga. Monte o pedido e envie pelo WhatsApp. Site demonstrativo.">
+<!-- Demonstração: não deixar o Google listar. Tirar esta linha só quando o site for real. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#140b09">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Abelhinhas Lanches: escolha teu xis e peça pelo WhatsApp">
+<meta property="og:description" content="Site demonstrativo, com cardápio, preços e horários ilustrativos.">
+<meta property="og:url" content="https://garciaa07.github.io/abelhinhas-lanches/">
+<meta property="og:image" content="https://garciaa07.github.io/abelhinhas-lanches/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/MontserratAlternates-BlackItalic.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script>
+(function () {
+  var sim = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { var g = localStorage.getItem('abelhinhas-lanches:anima'); if (g) sim = g === 'sim'; } catch (e) {}
+  document.documentElement.className = sim ? 'js anima' : 'js';
+})();
+</script>
+</head>
+<body id="topo">
+
+<a class="pular" href="#cardapio">Ir para o cardápio</a>
+<p class="faixa-demo">Site demonstrativo. Cardápio, preços e horários ilustrativos.</p>
+
+<header class="topo">
+  <div class="topo-dentro">
+    <a class="marca" href="#topo"><span>Abelhinhas</span> <span>Lanches</span></a>
+    <nav class="menu" id="menu" aria-label="Menu">
+      <a href="#destaques" class="so-js">Mais pedidos</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#como-pedir">Como pedir</a>
+      <a href="#onde-fica">Onde fica</a>
+    </nav>
+    <button type="button" class="botao-sacola so-js" data-abrir-sacola aria-haspopup="dialog">Sacola <b data-quantidade>0</b></button>
+    <button type="button" class="botao-menu so-js" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="l1" d="M3 7h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 17h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ABERTURA, em camadas: parede com o letreiro, faíscas e o balcão com o xis (blender/balcao.py) -->
+  <section class="hero">
+    <div class="hero-palco">
+      <div class="hero-cena"><picture><source media="(max-width: 899px) and (orientation: portrait), (max-width: 899px) and (min-height: 501px)" srcset="img/balcao-tablet-fundo.webp"><img src="img/balcao-computador-fundo.webp" width="2000" height="1125" alt=""></picture></div>
+      <div class="hero-balcao"><picture><source media="(max-width: 899px) and (orientation: portrait), (max-width: 899px) and (min-height: 501px)" srcset="img/balcao-tablet-frente.webp"><img src="img/balcao-computador-frente.webp" width="2000" height="1125" fetchpriority="high" alt="Xis Salada quentinho no balcão da lancheria, com batata frita e refrigerante ao lado"></picture></div>
+    </div>
+    <div class="hero-luz" aria-hidden="true"></div>
+    <div class="hero-texto">
+      <h1>Bateu a fome? <span>Vem pra colmeia.</span></h1>
+      <p>Escolha teu lanche, tire ou acrescente o que quiser e mande o pedido pronto pelo WhatsApp.</p>
+      <div class="acoes">
+        <a class="botao botao-m" href="#cardapio">Montar meu pedido</a>
+        <a class="botao botao-linha" href="#onde-fica">Ver onde fica</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIS PEDIDOS (preenchido pelo dados.js) -->
+  <section class="destaques so-js" id="destaques" aria-labelledby="t-dest">
+    <div class="miolo">
+      <h2 id="t-dest">Mais pedidos</h2>
+      <div class="dest-lista" id="lista-destaques"></div>
+    </div>
+  </section>
+
+  <!-- A MONTAGEM DO XIS -->
+  <section class="abre" id="por-dentro" aria-labelledby="t-abre">
+    <div class="abre-palco">
+      <p class="abre-fundo" aria-hidden="true">Xis</p>
+      <div class="abre-texto">
+        <h2 id="t-abre">Olha o que vem dentro</h2>
+        <p class="abre-dica">O Xis Salada, camada por camada.</p>
+        <div class="controles-xis so-js">
+          <button type="button" class="botao botao-linha" id="montar-xis">Montar o xis</button>
+          <input type="range" id="barra-xis" min="0" max="100" value="0" aria-label="Montar o xis">
+        </div>
+      </div>
+      <div class="abre-cena">
+        <div class="montagem" role="img" aria-label="Xis Salada em camadas, com pão tostado, alface, tomate, queijo, ovo, hambúrguer, milho e ervilha">
+          <picture><source media="(max-width:899px)" srcset="img/montagem/m00.webp"><img src="img/montagem/q00.webp" width="760" height="1150" alt="" loading="lazy" decoding="async"></picture>
+          <canvas width="760" height="1150"></canvas>
+        </div>
+        <ol class="rotulos">
+          <li style="--y:0.1281"><strong>Pão de xis</strong> <span>Grande e tostado na chapa.</span></li>
+          <li style="--y:0.2344"><strong>Alface</strong> <span>A parte crocante da mordida.</span></li>
+          <li style="--y:0.3406"><strong>Tomate</strong> <span>Em rodelas, pra dar frescor.</span></li>
+          <li style="--y:0.4469"><strong>Queijo</strong> <span>Derretido por cima do ovo.</span></li>
+          <li style="--y:0.5531"><strong>Ovo</strong> <span>Frito na chapa, como todo xis pede.</span></li>
+          <li style="--y:0.6594"><strong>Hambúrguer</strong> <span>Dourado por fora, no meio de tudo.</span></li>
+          <li style="--y:0.7656"><strong>Milho e ervilha</strong> <span>Os que sempre tentam fugir do pão.</span></li>
+          <li style="--y:0.8719"><strong>Pão de baixo</strong> <span>Segura tudo. Ou quase.</span></li>
+        </ol>
+      </div>
+      <div class="abre-fim so-js">
+        <p>Agora monta o teu.</p>
+        <button type="button" class="botao botao-m" id="abrir-xis" data-montar="xis-salada">Tirar ou acrescentar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO (preenchido pelo dados.js) -->
+  <section class="cardapio" id="cardapio" aria-labelledby="t-card" tabindex="-1">
+    <div class="miolo card-topo">
+      <div>
+        <h2 id="t-card">O que vai ser hoje?</h2>
+        <p>Itens e preços de exemplo.</p>
+      </div>
+      <div class="busca so-js">
+        <label for="busca" class="oculto">Buscar no cardápio</label>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+        <input id="busca" type="search" placeholder="Buscar: bacon, frango, suco" autocomplete="off">
+      </div>
+    </div>
+    <nav class="categorias so-js" aria-label="Categorias do cardápio"><div class="categorias-dentro" id="lista-categorias"></div></nav>
+    <div class="miolo">
+      <p id="sem-resultado" role="status" hidden></p>
+      <div id="lista-cardapio"><!-- CARDAPIO-FIXO -->
+        <section class="grupo" id="cat-xis" aria-labelledby="h-xis"><h3 id="h-xis">Xis</h3><div class="grade">
+        <article class="card " data-item="xis-salada"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/xis-salada.webp"></span></div><div class="card-texto"><h4>Xis Salada</h4><p>Hambúrguer, ovo, queijo, milho, ervilha, tomate e alface.</p></div><div class="card-pe"><span class="preco">R$&nbsp;26,00</span></div></article>
+        <article class="card " data-item="xis-bacon"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/xis-bacon.webp"></span></div><div class="card-texto"><h4>Xis Bacon</h4><p>O Xis Salada com fatias de bacon.</p></div><div class="card-pe"><span class="preco">R$&nbsp;31,00</span></div></article>
+        <article class="card " data-item="xis-coracao"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/xis-coracao.webp"></span></div><div class="card-texto"><h4>Xis Coração</h4><p>Coração de galinha, ovo, queijo, milho, ervilha, tomate e alface.</p></div><div class="card-pe"><span class="preco">R$&nbsp;33,00</span></div></article>
+        <article class="card " data-item="xis-frango"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/xis-frango.webp"></span></div><div class="card-texto"><h4>Xis Frango</h4><p>Frango em cubos, ovo, queijo, milho, ervilha, tomate e alface.</p></div><div class="card-pe"><span class="preco">R$&nbsp;29,00</span></div></article>
+        <article class="card " data-item="xis-calabresa"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/xis-calabresa.webp"></span></div><div class="card-texto"><h4>Xis Calabresa</h4><p>Calabresa fatiada, ovo, queijo, milho, ervilha, tomate e alface.</p></div><div class="card-pe"><span class="preco">R$&nbsp;29,00</span></div></article>
+        <article class="card " data-item="xis-tudo"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/xis-tudo.webp"></span></div><div class="card-texto"><h4>Xis Tudo</h4><p>Hambúrguer, coração, calabresa, bacon, ovo, queijo e salada.</p></div><div class="card-pe"><span class="preco">R$&nbsp;39,00</span></div></article></div></section>
+        <section class="grupo" id="cat-hamburgueres" aria-labelledby="h-hamburgueres"><h3 id="h-hamburgueres">Hambúrgueres</h3><div class="grade">
+        <article class="card " data-item="burger-queijo"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/burger-queijo.webp"></span></div><div class="card-texto"><h4>Hambúrguer com Queijo</h4><p>Pão, hambúrguer e queijo derretido.</p></div><div class="card-pe"><span class="preco">R$&nbsp;20,00</span></div></article>
+        <article class="card " data-item="burger-salada"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/burger-salada.webp"></span></div><div class="card-texto"><h4>Hambúrguer Salada</h4><p>Pão, hambúrguer, queijo, alface e tomate.</p></div><div class="card-pe"><span class="preco">R$&nbsp;23,00</span></div></article>
+        <article class="card " data-item="burger-bacon"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/burger-bacon.webp"></span></div><div class="card-texto"><h4>Hambúrguer Bacon</h4><p>Pão, hambúrguer, queijo, bacon e cebola na chapa.</p></div><div class="card-pe"><span class="preco">R$&nbsp;27,00</span></div></article>
+        <article class="card " data-item="burger-duplo"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/burger-duplo.webp"></span></div><div class="card-texto"><h4>Hambúrguer Duplo</h4><p>Pão, dois hambúrgueres, queijo em dobro e cebola na chapa.</p></div><div class="card-pe"><span class="preco">R$&nbsp;32,00</span></div></article></div></section>
+        <section class="grupo" id="cat-cachorro-quente" aria-labelledby="h-cachorro-quente"><h3 id="h-cachorro-quente">Cachorro-quente</h3><div class="grade">
+        <article class="card " data-item="dog-simples"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/dog-simples.webp"></span></div><div class="card-texto"><h4>Cachorro-quente Simples</h4><p>Uma salsicha, molho, milho, ervilha e batata palha.</p></div><div class="card-pe"><span class="preco">R$&nbsp;16,00</span></div></article>
+        <article class="card " data-item="dog-duplo"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/dog-duplo.webp"></span></div><div class="card-texto"><h4>Cachorro-quente Duplo</h4><p>Duas salsichas, molho, milho, ervilha, queijo ralado e batata palha.</p></div><div class="card-pe"><span class="preco">R$&nbsp;20,00</span></div></article>
+        <article class="card " data-item="dog-calabresa"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/dog-calabresa.webp"></span></div><div class="card-texto"><h4>Cachorro-quente de Calabresa</h4><p>Calabresa, molho, milho, ervilha, queijo ralado e batata palha.</p></div><div class="card-pe"><span class="preco">R$&nbsp;22,00</span></div></article></div></section>
+        <section class="grupo" id="cat-porcoes" aria-labelledby="h-porcoes"><h3 id="h-porcoes">Porções</h3><div class="grade">
+        <article class="card " data-item="batata-frita"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/batata-frita.webp"></span></div><div class="card-texto"><h4>Batata Frita</h4><p>Porção de batata frita com sal.</p></div><div class="card-pe"><span class="preco">R$&nbsp;22,00</span></div></article>
+        <article class="card " data-item="batata-bacon"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/batata-bacon.webp"></span></div><div class="card-texto"><h4>Batata com Queijo e Bacon</h4><p>Batata frita coberta com queijo derretido e bacon.</p></div><div class="card-pe"><span class="preco">R$&nbsp;32,00</span></div></article>
+        <article class="card " data-item="polenta-frita"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/polenta-frita.webp"></span></div><div class="card-texto"><h4>Polenta Frita</h4><p>Palitos de polenta com queijo ralado.</p></div><div class="card-pe"><span class="preco">R$&nbsp;24,00</span></div></article></div></section>
+        <section class="grupo" id="cat-bebidas" aria-labelledby="h-bebidas"><h3 id="h-bebidas">Bebidas</h3><div class="grade">
+        <article class="card " data-item="refri-lata"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/refri-lata.webp"></span></div><div class="card-texto"><h4>Refrigerante Lata</h4><p>350 ml, em três sabores.</p></div><div class="card-pe"><span class="preco">R$&nbsp;7,00</span></div></article>
+        <article class="card " data-item="refri-2l"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/refri-2l.webp"></span></div><div class="card-texto"><h4>Refrigerante 2 Litros</h4><p>Pra dividir, em três sabores.</p></div><div class="card-pe"><span class="preco">R$&nbsp;15,00</span></div></article>
+        <article class="card " data-item="suco-laranja"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/suco-laranja.webp"></span></div><div class="card-texto"><h4>Suco de Laranja</h4><p>Copo de 400 ml.</p></div><div class="card-pe"><span class="preco">R$&nbsp;11,00</span></div></article>
+        <article class="card " data-item="agua"><div class="card-foto"><span class="foto foto-recorte"><img loading="lazy" decoding="async" height="640" width="640" alt="" src="fotos/agua.webp"></span></div><div class="card-texto"><h4>Água Mineral</h4><p>Garrafa de 500 ml.</p></div><div class="card-pe"><span class="preco">R$&nbsp;5,00</span></div></article></div></section><!-- /CARDAPIO-FIXO --></div>
+    </div>
+  </section>
+
+  <!-- COMO PEDIR -->
+  <section class="como" id="como-pedir" aria-labelledby="t-como">
+    <div class="miolo">
+      <h2 id="t-como">Do cardápio pro WhatsApp</h2>
+      <ol>
+        <li><h3>Monte o lanche</h3><p>Tire o que não gosta e acrescente o que faltou. O preço muda na hora.</p></li>
+        <li><h3>Diga onde e como paga</h3><p>Retire no balcão ou receba em casa. Pix, cartão ou dinheiro.</p></li>
+        <li><h3>Envie a mensagem</h3><p>O pedido já vai escrito, com cada detalhe e o total.</p></li>
+      </ol>
+      <a class="botao botao-e" href="#cardapio">Escolher meu lanche</a>
+    </div>
+  </section>
+
+  <!-- ONDE FICA -->
+  <section class="onde" id="onde-fica" aria-labelledby="t-onde">
+    <div class="miolo onde-grade">
+      <div class="onde-lugar">
+        <h2 id="t-onde">Na Duque de Caxias, no Centenário</h2>
+        <address class="placa" data-loja="endereco">Rua Duque de Caxias, 672, bairro Centenário, Sapiranga/RS</address>
+        <a class="botao botao-m" data-loja-link="mapa" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Duque%20de%20Caxias%2C%20672%2C%20Centen%C3%A1rio%2C%20Sapiranga%20-%20RS" target="_blank" rel="noopener">Abrir rota no mapa</a>
+      </div>
+      <div class="onde-hora">
+        <h3 id="t-hora">Horário de exemplo</h3>
+        <table aria-labelledby="t-hora">
+          <thead class="oculto"><tr><th scope="col">Dia</th><th scope="col">Horário</th></tr></thead>
+          <tbody id="lista-horarios">
+            <tr><th scope="row">Segunda</th><td>Fechado</td></tr>
+            <tr><th scope="row">Terça a quinta</th><td>18h30 às 23h</td></tr>
+            <tr><th scope="row">Sexta e sábado</th><td>18h30 à meia-noite</td></tr>
+            <tr><th scope="row">Domingo</th><td>18h30 às 23h</td></tr>
+          </tbody>
+        </table>
+        <p>Horário ilustrativo. Não use para planejar tua visita.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo rodape-grade">
+    <div>
+      <p class="rodape-nome">Abelhinhas Lanches</p>
+      <p data-loja="endereco">Rua Duque de Caxias, 672, bairro Centenário, Sapiranga/RS</p>
+    </div>
+    <p>Este site é uma demonstração, não o canal oficial da lancheria. Imagens, cardápio, preços, taxa e horários são ilustrativos. Nenhum pedido ou pagamento feito aqui é real.</p>
+    <div class="rodape-links">
+      <button type="button" class="so-js" id="botao-anima" aria-pressed="false">Ligar animações</button>
+      <a href="#topo">Voltar ao topo</a>
+    </div>
+  </div>
+</footer>
+
+<div class="barra" id="barra" hidden>
+  <button type="button" class="botao botao-m" data-abrir-sacola aria-haspopup="dialog" id="barra-botao"></button>
+</div>
+<div class="aviso" id="aviso" hidden><p role="status"></p><button type="button">Desfazer</button></div>
+
+<!-- MONTAR O LANCHE: tirar ingredientes e acrescentar -->
+<dialog class="folha" id="montar" aria-labelledby="m-nome">
+  <form class="folha-dentro" id="form-montar">
+    <button type="button" class="fechar" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="folha-foto" id="m-foto"></div>
+    <div class="folha-rolagem">
+      <h2 id="m-nome" tabindex="-1"></h2>
+      <p id="m-desc"></p>
+      <div id="m-opcoes"></div>
+      <div class="campo">
+        <label for="m-obs">Observação (opcional)</label>
+        <input id="m-obs" type="text" maxlength="80" placeholder="Ex.: bem passado">
+      </div>
+    </div>
+    <div class="folha-pe">
+      <div class="passo" id="m-qtd"><button type="button" class="menos" aria-label="Diminuir quantidade">&minus;</button><span class="n" aria-live="polite">1</span><button type="button" class="mais" aria-label="Aumentar quantidade">+</button></div>
+      <button type="submit" class="botao botao-k" id="m-enviar"></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- SACOLA em três etapas: itens, entrega e pagamento, pedido pronto -->
+<dialog class="folha folha-lado" id="sacola" aria-labelledby="t-sacola">
+  <div class="folha-dentro">
+    <div class="sacola-topo">
+      <button type="button" class="voltar-etapa" id="voltar-etapa" hidden aria-label="Voltar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 id="t-sacola" tabindex="-1">Tua sacola</h2>
+      <button type="button" class="fechar" data-fechar aria-label="Fechar sacola"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="aviso aviso-dentro" id="aviso-sacola" hidden><p role="status"></p><button type="button">Desfazer</button></div>
+
+    <div class="folha-rolagem" id="sacola-rolagem">
+      <div id="etapa-itens">
+        <div class="vazia" id="sacola-vazia">
+          <p class="vazia-t">Tua sacola tá vazia.</p>
+          <p>Que tal começar por um xis?</p>
+          <button type="button" class="botao botao-e" id="ir-cardapio">Escolher no cardápio</button>
+        </div>
+        <div id="sacola-cheia">
+          <ul class="linhas" id="linhas"></ul>
+          <div class="acoes-sacola"><button type="button" class="texto-botao" data-fechar>Adicionar mais itens</button><button type="button" class="texto-botao tirar" id="esvaziar">Esvaziar sacola</button></div>
+        </div>
+      </div>
+
+      <form id="pedido" novalidate hidden>
+        <div class="campo">
+          <label for="f-nome">Teu nome</label>
+          <input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="60" placeholder="Como te chamamos?" aria-describedby="e-nome" required>
+          <p class="erro" id="e-nome"></p>
+        </div>
+        <fieldset class="campo">
+          <legend>Como tu prefere?</legend>
+          <div class="opcoes">
+            <label><input type="radio" name="tipo" value="retirar" id="f-tipo" aria-describedby="e-tipo" required><span>Retirar no balcão <small>Sem taxa</small></span></label>
+            <label><input type="radio" name="tipo" value="receber" aria-describedby="e-tipo"><span>Receber em casa <small data-taxa></small></span></label>
+          </div>
+          <p class="ajuda" data-se="retirar" data-loja="enderecoCurto" hidden>Rua Duque de Caxias, 672, bairro Centenário.</p>
+          <p class="erro" id="e-tipo"></p>
+        </fieldset>
+        <div data-se="receber" hidden>
+          <div class="campo">
+            <label for="f-endereco">Endereço da entrega</label>
+            <input id="f-endereco" name="endereco" type="text" autocomplete="street-address" maxlength="160" placeholder="Rua, número e bairro" aria-describedby="e-endereco" required>
+            <p class="erro" id="e-endereco"></p>
+          </div>
+          <div class="campo">
+            <label for="f-complemento">Complemento (opcional)</label>
+            <input id="f-complemento" name="complemento" type="text" maxlength="100" placeholder="Apartamento, bloco ou referência">
+          </div>
+        </div>
+        <fieldset class="campo" id="campo-pagamento">
+          <legend>Como vai pagar?</legend>
+          <div class="opcoes opcoes-3" id="formas"></div>
+          <p class="erro" id="e-pagamento"></p>
+        </fieldset>
+        <div class="campo" id="campo-troco" hidden>
+          <label for="f-troco">Troco pra quanto? (opcional)</label>
+          <input id="f-troco" name="troco" type="text" inputmode="decimal" maxlength="20" placeholder="Ex.: R$ 100">
+        </div>
+        <div class="campo">
+          <label for="f-observacao">Observação do pedido (opcional)</label>
+          <textarea id="f-observacao" name="observacao" rows="2" maxlength="400" placeholder="Ex.: mandar guardanapo"></textarea>
+        </div>
+      </form>
+
+      <div id="etapa-pronto" hidden>
+        <div class="pix" id="pix">
+          <p class="pix-selo">Pix fictício. Não pague.</p>
+          <div class="pix-grade">
+            <img src="img/pix-ficticio.png" width="420" height="420" alt="QR Code fictício. Ele só contém um aviso de demonstração.">
+            <div>
+              <p class="pix-valor" id="pix-valor"></p>
+              <p>No site de verdade, o cliente aponta a câmera do banco pra este código.</p>
+            </div>
+          </div>
+          <label for="pix-codigo">Pix copia e cola de exemplo</label>
+          <div class="pix-copia"><input id="pix-codigo" type="text" readonly><button type="button" class="botao botao-e" id="pix-copiar">Copiar</button></div>
+          <button type="button" class="botao botao-v" id="pix-pagar">Simular pagamento</button>
+          <p class="pix-ok" id="pix-ok" role="status"></p>
+        </div>
+        <h3>Resumo do pedido</h3>
+        <textarea id="recibo" class="recibo" readonly rows="12" aria-label="Pedido escrito"></textarea>
+        <button type="button" class="botao botao-e" id="copiar">Copiar pedido</button>
+        <p class="nota" id="copia-status" role="status"></p>
+        <p class="nota">Demonstração: o WhatsApp abre com a mensagem pronta e tu escolhe pra quem enviar. O pedido não chega à lancheria.</p>
+      </div>
+    </div>
+
+    <div class="folha-pe sacola-pe" id="sacola-pe">
+      <dl class="contas">
+        <div><dt>Itens</dt><dd id="c-itens"></dd></div>
+        <div id="linha-taxa"><dt>Entrega (valor fictício)</dt><dd id="c-taxa"></dd></div>
+        <div class="contas-total"><dt>Total</dt><dd id="c-total"></dd></div>
+      </dl>
+      <p class="erro" id="e-geral" role="alert"></p>
+      <button type="button" class="botao botao-k" id="avancar">Continuar</button>
+      <a class="botao botao-v" id="zap" target="_blank" rel="noopener" hidden>Enviar pelo WhatsApp</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="dados.js" defer></script>
+<script src="montagem.js" defer></script>
+<script src="app.js" defer></script>
+<!-- Se os outros arquivos não abrirem, volta para a versão simples, com o cardápio completo -->
+<script>addEventListener('load', function () { if (!window.siteOk) document.documentElement.className = ''; });</script>
+</body>
+</html>
