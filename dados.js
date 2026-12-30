@@ -22,8 +22,17 @@ const LOJA = {
   // Taxa de entrega. VALOR FICTÍCIO: trocar pelo real antes de usar de verdade.
   taxaEntrega: 7.00,
 
-  // Formas de pagamento. O Pix mostra um QR Code FICTÍCIO, que não cobra nada.
+  // Formas de pagamento. A pessoa escolhe aqui e paga pela conversa do WhatsApp.
   pagamentos: ["Pix", "Cartão", "Dinheiro"],
+
+  // PIX: a chave e o link do QR Code vão escritos na mensagem do pedido.
+  // Para usar de verdade: 1) troque a chave e o recebedor; 2) mude exemplo para false;
+  // 3) salve o QR Code do banco por cima de img/pix-qr.png, com o mesmo nome.
+  pix: {
+    chave: "CHAVE-DE-EXEMPLO-NAO-PAGUE",
+    recebedor: "Abelhinhas Lanches (exemplo)",
+    exemplo: true
+  },
 
   // Abertura. Vazio = a cena 3D do xis no balcão.
   // Para usar uma foto real: "fotos/abertura.jpg". Use foto deitada, com o lanche à direita e 2000 px de largura.

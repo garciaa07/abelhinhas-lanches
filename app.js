@@ -503,9 +503,11 @@
   $$('[data-taxa]').forEach((el) => { el.textContent = 'Taxa de ' + naTela(centavos(LOJA.taxaEntrega)); });
   const CAMPOS = ['nome', 'tipo', 'endereco', 'complemento', 'pagamento', 'troco', 'observacao'];
   function valor(c) { const el = $('#pedido').elements[c]; return el ? el.value.trim() : ''; }
+  function temPix() { return valor('pagamento') === 'Pix' && Boolean(LOJA.pix && LOJA.pix.chave); }
   function mostrarCampos() {
     $$('[data-se]', form).forEach((el) => { el.hidden = el.dataset.se !== valor('tipo'); });
     $('#campo-troco').hidden = valor('pagamento') !== 'Dinheiro';
+    $('#ajuda-pix').hidden = !temPix();
     pintarContas();
   }
   // O que foi digitado fica guardado só nesta aba.
@@ -540,7 +542,6 @@
 
   /* ---------- pedido pronto ---------- */
 
-  let pago = false;
   function mensagem() {
     const receber = valor('tipo') === 'receber';
     const m = ['*PEDIDO DE DEMONSTRAÇÃO, NÃO É UM PEDIDO REAL*', '', 'Oi, ' + LOJA.nome + '! Quero fazer este pedido:', ''];
@@ -558,11 +559,15 @@
     }
     if (valor('pagamento')) {
       let p = valor('pagamento');
-      if (p === 'Pix') p += pago ? ' (pagamento simulado)' : ' (ainda não pago)';
+      if (p === 'Pix') p += ' (ainda não pago)';
       if (p === 'Dinheiro' && valor('troco')) p += ', troco para ' + umaLinha(valor('troco'));
       m.push('*Pagamento:* ' + p);
     }
     if (valor('observacao')) m.push('*Observação:* ' + umaLinha(valor('observacao').replace(/\s*\n\s*/g, '; ')));
+    if (temPix()) {
+      m.push('', '*Chave Pix:* ' + LOJA.pix.chave, '*Recebedor:* ' + LOJA.pix.recebedor,
+        '*QR Code:* ' + new URL('pix.html', location.href).href, 'Vou enviar o comprovante por aqui.');
+    }
     m.push('', 'Preços e taxa ilustrativos.');
     return m.join('\n');
   }
@@ -573,23 +578,9 @@
     $('#zap').href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto);
   }
   function prepararPronto() {
-    pago = false;
-    const t = totalItens() + taxa();
-    $('#pix').hidden = valor('pagamento') !== 'Pix';
-    $('#pix').classList.remove('pago');
-    $('#pix-valor').textContent = naTela(t);
-    $('#pix-codigo').value = 'PIX-FICTICIO-NAO-PAGUE-ABELHINHAS-LANCHES-' + (t / 100).toFixed(2);
-    $('#pix-pagar').hidden = false;
-    $('#pix-ok').textContent = $('#copia-status').textContent = '';
+    $('#copia-status').textContent = '';
     escrever();
   }
-  $('#pix-pagar').addEventListener('click', () => {
-    pago = true;
-    $('#pix').classList.add('pago');
-    $('#pix-pagar').hidden = true;
-    $('#pix-ok').textContent = 'Pagamento simulado. Agora envie o pedido pelo WhatsApp.';
-    escrever();
-  });
   $('#zap').addEventListener('click', () => { $('#copia-status').textContent = 'Se o WhatsApp não abrir, copie o pedido e cole na conversa.'; });
 
   async function copiar(campo) {
@@ -605,11 +596,6 @@
   }
   $('#copiar').addEventListener('click', async () => {
     $('#copia-status').textContent = await copiar($('#recibo')) ? 'Pedido copiado.' : 'Não deu pra copiar. O texto já está selecionado, é só copiar.';
-  });
-  $('#pix-copiar').addEventListener('click', async () => {
-    const b = $('#pix-copiar');
-    b.textContent = await copiar($('#pix-codigo')) ? 'Copiado' : 'Selecionado';
-    setTimeout(() => { b.textContent = 'Copiar'; }, 2000);
   });
 
   /* ---------- menu do celular ---------- */

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fontes/MontserratAlternates-BlackItalic.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 <script>
 (function () {
   var sim = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -286,6 +286,7 @@
         <fieldset class="campo" id="campo-pagamento">
           <legend>Como vai pagar?</legend>
           <div class="opcoes opcoes-3" id="formas"></div>
+          <p class="ajuda" id="ajuda-pix" hidden>A chave Pix e o QR Code vão na mensagem do pedido.</p>
           <p class="erro" id="e-pagamento"></p>
         </fieldset>
         <div class="campo" id="campo-troco" hidden>
@@ -299,20 +300,6 @@
       </form>
 
       <div id="etapa-pronto" hidden>
-        <div class="pix" id="pix">
-          <p class="pix-selo">Pix fictício. Não pague.</p>
-          <div class="pix-grade">
-            <img src="img/pix-ficticio.png" width="420" height="420" alt="QR Code fictício. Ele só contém um aviso de demonstração.">
-            <div>
-              <p class="pix-valor" id="pix-valor"></p>
-              <p>No site de verdade, o cliente aponta a câmera do banco pra este código.</p>
-            </div>
-          </div>
-          <label for="pix-codigo">Pix copia e cola de exemplo</label>
-          <div class="pix-copia"><input id="pix-codigo" type="text" readonly><button type="button" class="botao botao-e" id="pix-copiar">Copiar</button></div>
-          <button type="button" class="botao botao-v" id="pix-pagar">Simular pagamento</button>
-          <p class="pix-ok" id="pix-ok" role="status"></p>
-        </div>
         <h3>Resumo do pedido</h3>
         <textarea id="recibo" class="recibo" readonly rows="12" aria-label="Pedido escrito"></textarea>
         <button type="button" class="botao botao-e" id="copiar">Copiar pedido</button>
@@ -334,9 +321,9 @@
   </div>
 </dialog>
 
-<script src="dados.js" defer></script>
-<script src="montagem.js" defer></script>
-<script src="app.js" defer></script>
+<script src="dados.js?v=2" defer></script>
+<script src="montagem.js?v=2" defer></script>
+<script src="app.js?v=2" defer></script>
 <!-- Se os outros arquivos não abrirem, volta para a versão simples, com o cardápio completo -->
 <script>addEventListener('load', function () { if (!window.siteOk) document.documentElement.className = ''; });</script>
 </body>

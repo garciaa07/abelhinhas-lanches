@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pix do pedido | Abelhinhas Lanches</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#140b09">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Pix do pedido: Abelhinhas Lanches">
+<meta property="og:description" content="QR Code e chave Pix de exemplo. Não pague.">
+<meta property="og:url" content="https://garciaa07.github.io/abelhinhas-lanches/pix.html">
+<meta property="og:image" content="https://garciaa07.github.io/abelhinhas-lanches/img/pix-qr.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css?v=2">
+</head>
+<body class="pix-pagina">
+<header class="topo">
+  <div class="topo-dentro"><a class="marca" href="./"><span>Abelhinhas</span> <span>Lanches</span></a></div>
+</header>
+<main>
+  <section class="pix">
+    <h1>Pix do teu pedido</h1>
+    <p class="pix-selo" id="selo">Pix fictício. Não pague.</p>
+    <p>Aponte a câmera do app do banco ou copie a chave. Depois, digite o total que está na mensagem do pedido.</p>
+    <img src="img/pix-qr.png" width="420" height="420" alt="QR Code do Pix">
+    <p class="pix-quem" id="quem"></p>
+    <label for="chave">Chave Pix</label>
+    <div class="pix-copia"><input id="chave" type="text" readonly><button type="button" class="botao botao-e" id="copiar-chave">Copiar</button></div>
+    <p class="pix-nota" id="recado" role="status">Depois de pagar, envie o comprovante na conversa do WhatsApp.</p>
+  </section>
+</main>
+<script src="dados.js?v=2"></script>
+<script>
+(function () {
+  var campo = document.getElementById('chave'), recado = document.getElementById('recado');
+  campo.value = LOJA.pix.chave;
+  document.getElementById('quem').textContent = 'Recebedor: ' + LOJA.pix.recebedor;
+  document.getElementById('selo').hidden = !LOJA.pix.exemplo;
+  document.getElementById('copiar-chave').addEventListener('click', async function () {
+    var ok = false;
+    try { await navigator.clipboard.writeText(campo.value); ok = true; } catch (e) {
+      campo.focus(); campo.select();
+      try { ok = document.execCommand('copy'); } catch (x) {}
+    }
+    recado.textContent = ok ? 'Chave copiada. Depois de pagar, envie o comprovante na conversa do WhatsApp.' : 'A chave já está selecionada, é só copiar.';
+  });
+})();
+</script>
+</body>
+</html>
