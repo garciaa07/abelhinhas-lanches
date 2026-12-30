@@ -17,6 +17,7 @@ html { scroll-padding-top: var(--topo-h); -webkit-text-size-adjust: 100%; }
 html.anima { scroll-behavior: smooth; }
 html.travada { overflow: hidden; }
 html:not(.anima) *, html:not(.anima) *::before, html:not(.anima) *::after { animation: none !important; transition: none !important; }
+html:not(.anima) .foto-recorte, html:not(.anima) .botao, html:not(.anima) .card-botoes button { transform: none !important; }
 body { margin: 0; background: var(--noite); color: var(--creme); font: 500 1rem/1.5 var(--corpo); overflow-x: clip; }
 h1, h2, h3, h4, p, ol, ul, dl, dd, table, fieldset, address { margin: 0; padding: 0; }
 address { font-style: normal; }

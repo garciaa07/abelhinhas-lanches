@@ -621,7 +621,7 @@
   function anima() { return raiz.classList.contains('anima'); }
   const botaoAnima = $('#botao-anima');
   function pintarAnima() {
-    botaoAnima.textContent = anima() ? 'Desligar animações' : 'Ligar animações';
+    if (botaoAnima) botaoAnima.textContent = anima() ? 'Desligar animações' : 'Ligar animações';
     const hero = $('.hero-cena');
     const video = $('video', hero);
     if (!anima()) { if (video) video.remove(); return; }
@@ -639,7 +639,7 @@
     };
     if (document.readyState === 'complete') por(); else window.addEventListener('load', por);
   }
-  botaoAnima.addEventListener('click', () => {
+  if (botaoAnima) botaoAnima.addEventListener('click', () => {
     raiz.classList.toggle('anima');
     try { localStorage.setItem('abelhinhas-lanches:anima', anima() ? 'sim' : 'nao'); } catch (e) { /* vale só agora */ }
     pintarAnima();
@@ -782,6 +782,7 @@
   botaoXis.addEventListener('click', () => {
     cancelAnimationFrame(tocando);
     carregarQuadros();
+    if (!anima()) { atual = atual > 0.5 ? 0 : 1; pintar(); mostrarEstado(); return; } // sem animação: troca na hora
     const de = atual, para = atual > 0.5 ? 0 : 1, inicio = performance.now(), dura = 2600 * Math.abs(para - de);
     const passo = (agora) => {
       const k = limite01((agora - inicio) / dura);
@@ -795,7 +796,7 @@
 
   function ligar() {
     cancelAnimationFrame(tocando);
-    vivo = anima() && !baixinha.matches;
+    vivo = !baixinha.matches; // a única animação do site: o xis se monta com a rolagem
     secao.classList.toggle('vivo', vivo);
     dica.textContent = vivo ? 'Role a tela e veja o Xis Salada se montar, camada por camada.' : 'Toque no botão ou arraste a barra pra montar o Xis Salada.';
     fim.style.opacity = fim.style.visibility = intro.style.opacity = '';
